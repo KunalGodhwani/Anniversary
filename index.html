@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 19th Anniversary</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(-45deg,#fdf6ec,#f8e8d8,#fdf6ec);
+background-size:400% 400%;
+animation:gradientShift 25s ease infinite;
+}
+
+@keyframes gradientShift{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.screen{
+width:100%;
+height:100vh;
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:30px;
+box-sizing:border-box;
+opacity:0;
+transition:opacity .6s ease;
+}
+
+.screen.active{
+display:flex;
+opacity:1;
+}
+
+h1{
+font-family:'Cormorant Garamond',serif;
+font-size:38px;
+margin-bottom:20px;
+}
+
+p{
+font-size:19px;
+line-height:1.8;
+margin:10px 0;
+font-weight:500;
+}
+
+/* TEXT ANIMATION */
+.animate{
+opacity:0;
+transform:translateY(25px);
+animation:fadeUp .8s ease forwards;
+}
+
+.animate.delay1{animation-delay:.3s;}
+.animate.delay2{animation-delay:.6s;}
+.animate.delay3{animation-delay:.9s;}
+.animate.delay4{animation-delay:1.2s;}
+.animate.delay5{animation-delay:1.5s;}
+
+@keyframes fadeUp{
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+button{
+margin-top:35px;
+padding:14px 32px;
+border:none;
+border-radius:40px;
+background:#a47148;
+color:white;
+font-size:16px;
+cursor:pointer;
+opacity:0;
+transition:all .4s ease;
+}
+
+button.enabled{
+opacity:1;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* Typewriter */
+.typewriter{
+overflow:hidden;
+border-right:2px solid #a47148;
+white-space:nowrap;
+animation:typing 3s steps(40,end),blink .8s infinite;
+}
+
+@keyframes typing{
+from{width:0}
+to{width:100%}
+}
+
+@keyframes blink{
+50%{border-color:transparent}
+}
+
+/* Transition sweep */
+#transitionOverlay{
+position:fixed;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(120deg,transparent,rgba(255,215,0,0.35),transparent);
+z-index:1000;
+pointer-events:none;
+}
+
+@keyframes sweep{
+0%{left:-100%;}
+100%{left:100%;}
+}
+
+/* Floating hearts */
+.heart{
+position:fixed;
+bottom:-20px;
+color:rgba(255,182,193,0.6);
+font-size:18px;
+animation:floatUp 7s linear infinite;
+pointer-events:none;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0) scale(1);opacity:1;}
+100%{transform:translateY(-110vh) scale(1.4);opacity:0;}
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="transitionOverlay"></div>
+
+<audio id="bgMusic" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="chime">
+<source src="chime.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="confetti"></canvas>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="screen1">
+<p id="introText">Some love stories are loud…</p>
+<p class="animate delay1">Yours is calm, steady, and beautiful.</p>
+<p class="animate delay2"><strong>And after 19 years… it’s still going strong.</strong></p>
+<button class="animate delay3" onclick="nextScreen()">Relive Your Journey 💛</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="screen2">
+<p class="animate delay1">It started with a promise.</p>
+<p class="animate delay2">Two people choosing to walk together.</p>
+<p class="animate delay3">Not just for days… but for life.</p>
+<p class="animate delay4"><em>Together since 2007.</em></p>
+<button class="animate delay5" onclick="nextScreen()">Continue</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="screen3">
+<h1 class="animate delay1">19 Years ✨</h1>
+<p class="animate delay2">19 years of partnership.</p>
+<p class="animate delay3">19 years of patience.</p>
+<p class="animate delay4">19 years of laughter.</p>
+<p class="animate delay5">19 years of choosing each other — every single day.</p>
+<button class="animate delay5" onclick="nextScreen()">Continue</button>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="screen4">
+<p class="animate delay1">You are not just husband and wife.</p>
+<p class="animate delay2"><strong>You are the best team I’ve ever seen.</strong></p>
+<p class="animate delay3">Handling responsibilities together.</p>
+<p class="animate delay4">Solving problems together.</p>
+<p class="animate delay5">Still arguing about small things 😄</p>
+<button class="animate delay5" onclick="nextScreen()">Continue</button>
+</div>
+
+<!-- SCREEN 5 -->
+<div class="screen" id="screen5">
+<p class="animate delay1">Papa acting strict… but smiling first.</p>
+<p class="animate delay2">Mummy pretending to scold… but caring the most.</p>
+<p class="animate delay3">Small arguments… big understanding.</p>
+<p class="animate delay4">Different personalities… perfect partnership.</p>
+<button class="animate delay5" onclick="nextScreen()">Continue</button>
+</div>
+
+<!-- SCREEN 6 -->
+<div class="screen" id="screen6">
+<p class="animate delay1">Because of your love, I learned respect.</p>
+<p class="animate delay2">Because of your support, I learned strength.</p>
+<p class="animate delay3">Because of you… I stand confident today.</p>
+<p class="animate delay4"><strong>Thank you for being my home.</strong></p>
+<button class="animate delay5" onclick="nextScreen()">Continue</button>
+</div>
+
+<!-- SCREEN 7 -->
+<div class="screen" id="screen7">
+<h1 class="animate delay1">💛 Happy 19th Anniversary 💛</h1>
+<h1 class="animate delay2">Mummy & Papa</h1>
+<p class="animate delay3">Still the best team.</p>
+<p class="animate delay4">Still my favorite love story.</p>
+<button class="animate delay5" onclick="restart()">Play Again</button>
+</div>
+
+<script>
+let current=1;
+const totalScreens=document.querySelectorAll(".screen").length;
+const music=document.getElementById("bgMusic");
+const chime=document.getElementById("chime");
+
+window.addEventListener("load",()=>{
+document.getElementById("introText").classList.add("typewriter");
+unlockButton(1);
+});
+
+function unlockButton(num){
+setTimeout(()=>{
+const btn=document.querySelector("#screen"+num+" button");
+if(btn) btn.classList.add("enabled");
+},2000);
+}
+
+function createHearts(){
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💛";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(14+Math.random()*18)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),7000);
+},1200);
+}
+
+function nextScreen(){
+
+if(current===1){
+music.play();
+music.volume=0.4;
+createHearts();
+}
+
+const overlay=document.getElementById("transitionOverlay");
+overlay.style.animation="sweep .8s ease forwards";
+
+const currentScreen=document.getElementById("screen"+current);
+currentScreen.style.opacity="0";
+
+setTimeout(()=>{
+currentScreen.classList.remove("active");
+currentScreen.style.opacity="";
+
+current++;
+
+if(current<=totalScreens){
+const next=document.getElementById("screen"+current);
+next.classList.add("active");
+unlockButton(current);
+
+if(current===totalScreens){
+music.volume=0.55;
+chime.play();
+startConfetti();
+}
+}
+
+overlay.style.animation="none";
+overlay.offsetHeight;
+},700);
+}
+
+function restart(){
+document.getElementById("screen"+current).classList.remove("active");
+current=1;
+document.getElementById("screen1").classList.add("active");
+music.volume=0.4;
+unlockButton(1);
+}
+
+function startConfetti(){
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let pieces=[];
+for(let i=0;i<200;i++){
+pieces.push({
+x:canvas.width/2,
+y:canvas.height/2,
+r:Math.random()*4+2,
+angle:Math.random()*2*Math.PI,
+speed:Math.random()*6+3,
+alpha:1,
+color:`hsl(${Math.random()*360},70%,60%)`
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+pieces.forEach(p=>{
+ctx.globalAlpha=p.alpha;
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle=p.color;
+ctx.fill();
+
+p.x+=Math.cos(p.angle)*p.speed;
+p.y+=Math.sin(p.angle)*p.speed;
+p.speed*=0.96;
+p.alpha-=0.015;
+});
+
+ctx.globalAlpha=1;
+
+if(pieces[0].alpha>0){
+requestAnimationFrame(animate);
+}else{
+ctx.clearRect(0,0,canvas.width,canvas.height);
+}
+}
+animate();
+}
+</script>
+
+</body>
+</html>
